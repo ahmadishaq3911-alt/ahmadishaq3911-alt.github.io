@@ -241,6 +241,10 @@ body.academic-home { min-height: 100vh; }
 #certificate-modal .certificate-modal-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:700;border:1px solid #6aa395;background:#fff;color:#285d54;}
 @media (max-width: 1100px){#certificates .showcase-certificate-content{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width: 720px){#certificates .showcase-certificate-content{grid-template-columns:1fr;}#certificates .certificate-link-row{grid-template-columns:1fr;}#certificates .certificate-pager{flex-wrap:wrap;}#certificate-modal{width:96vw;}}
+
+/* The previous gallery containers are retained for compatibility but not shown. */
+#certificates #portfolio-certificates-list,
+#certificates #portfolio-certificates-empty { display: none !important; }
 </style>
 
 </head>
@@ -555,7 +559,8 @@ body.academic-home { min-height: 100vh; }
 <header class="showcase-heading"><p class="showcase-kicker">TRAINING &amp; DEVELOPMENT</p><h2 id="certificates-heading">Certificates</h2><p>Professional learning and verified training records.</p></header>
 
 
-<div class="showcase-grid showcase-certificate-content" id="portfolio-certificates-list"></div>
+<div id="portfolio-certificates-list" hidden></div>
+<div class="showcase-grid showcase-certificate-content" id="certificates-final-list"></div>
 
 <div class="certificate-pager" id="portfolio-certificates-pager" hidden>
 <button class="certificate-page-btn" id="portfolio-certificates-prev" type="button">‹ Previous</button>
@@ -677,7 +682,7 @@ body.academic-home { min-height: 100vh; }
 (function(){
   var items = [
     { tag:'Workshop', title:'International Workshop on One-Dimensional (1D) Nanostructures', description:'Participation in the international workshop on one-dimensional nanostructures.', issuer:'Department of Physics, UET Lahore', date:'18 December 2018', image:'assets/images/certificate-uet-1d-nanostructures.jpg' },
-    { tag:'Seminar', title:'One-Day Seminar on Current Trends in Theoretical and Experimental Physics', description:'Certificate of participation from the Department of Physical Sciences, The University of Lahore.', issuer:'The University of Lahore', date:'03 July 2020', image:'assets/images/certificate-uol-theoretical-experimental-physics.png' },
+    { tag:'Seminar · reconstructed visual', title:'One-Day Seminar on Current Trends in Theoretical and Experimental Physics', description:'Record of seminar participation. The displayed certificate is a reconstructed design, not an authenticated university-issued certificate.', issuer:'The University of Lahore', date:'03 July 2020', image:'assets/images/certificate-uol-theoretical-experimental-physics.png' },
     { tag:'Workshop', title:'Simple Science and Fact File Workshop', description:'Workshop certificate issued by Oxford University Press Pakistan.', issuer:'Oxford University Press Pakistan', date:'18 October 2015', image:'assets/images/certificate-oxford-science-fact-file.jpg' },
     { tag:'Leadership', title:'Inter Departmental Sports Competition — Event Organizer', description:'Certificate recognizing event organizer participation in the inter departmental sports competition.', issuer:'The University of Chenab, Gujrat', date:'5–7 October 2022', image:'assets/images/certificate-uchenab-sports-organizer.jpg' },
     { tag:'Course completion', title:'Semiconductor Fabrication 101', description:'Completed the Semiconductor Fabrication 101 course sponsored by Purdue University, the University of Texas at Austin, and Intel.', issuer:'Purdue University, UT Austin & Intel (course sponsors)', date:'29 November 2026', image:'assets/images/fab101.webp', pdf:'files/semiconductor-fabrication-101-2026.pdf' },
@@ -689,7 +694,7 @@ body.academic-home { min-height: 100vh; }
 
   var perPage = 3;
   var page = 0;
-  var list = document.getElementById('portfolio-certificates-list');
+  var list = document.getElementById('certificates-final-list');
   var empty = document.getElementById('portfolio-certificates-empty');
   var pager = document.getElementById('portfolio-certificates-pager');
   var prevBtn = document.getElementById('portfolio-certificates-prev');
@@ -741,7 +746,7 @@ body.academic-home { min-height: 100vh; }
           '<p class="certificate-issuer">'+item.issuer+'</p>' +
           '<p class="certificate-date">'+item.date+'</p>' +
           '<div class="certificate-actions">' +
-            '<button class="certificate-view-btn" data-cert-index="'+realIndex+'" type="button">🔍 View full certificate</button>' +
+            '<button class="certificate-view-btn" data-cert-index="'+realIndex+'" type="button">View full certificate</button>' +
             buildButtonLink(item) + buildExtraLink(item) +
           '</div>' +
         '</div>' +
